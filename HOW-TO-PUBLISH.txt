@@ -1,0 +1,11 @@
+HOST ON GITHUB PAGES  ->  https://clickngo26.github.io/Akbar-stafflogin/
+
+1. GitHub > repo "Akbar-stafflogin" > Add file > Upload files.
+2. Upload ALL files from this folder (index.html, manifest.webmanifest, sw.js,
+   icon-192.png, icon-512.png, robots.txt, .nojekyll) to the top level. Commit.
+3. Settings > Pages > Deploy from a branch > main > / (root) > Save.
+4. Firebase console > Authentication > Settings > Authorized domains >
+   Add domain: clickngo26.github.io
+5. Open the link in Chrome > menu > Install app / Add to Home screen.
+
+Never upload Excel files, passwords or airline data to this public repo.
