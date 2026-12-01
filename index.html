@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akbar Travels - Staff Notes</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#fff1e8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f8f3fb;
+    --card: #ffffff;
+    --ink: #1c1b2b;
+    --muted: #77758a;
+    --line: #ece8f3;
+    --blue: #d84a2b;
+    --blue-dark: #bd3c20;
+    --on-blue: #ffffff;
+    --red: #5b49c9;
+    --red-bg: #ece8ff;
+    --on-red: #ffffff;
+    --danger: #c0392b;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.5;
+    padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 16px; }
+  h1, h2 { font-family: "Playfair Display", Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: .01em; }
+  h1 { font-size: 1.5rem; margin: 0; }
+  h2 { font-size: 1.15rem; margin: 0 0 4px; }
+  p { margin: 0; }
+  .muted { color: var(--muted); font-size: .92rem; }
+  .hidden { display: none !important; }
+
+  input, textarea, button { font: inherit; color: inherit; }
+  input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    background: var(--card);
+  }
+  input:focus-visible, textarea:focus-visible, button:focus-visible, .tab:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+  }
+  textarea { resize: vertical; min-height: 220px; }
+  label { display: block; font-weight: 700; margin: 14px 0 6px; }
+
+  button {
+    cursor: pointer;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-weight: 700;
+    background: var(--blue);
+    color: var(--on-blue);
+  }
+  button:hover { background: var(--blue-dark); }
+  button:disabled { opacity: .55; cursor: default; }
+  button.ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--line);
+    padding: 8px 14px;
+  }
+  button.ghost:hover { background: var(--card); }
+  button.link {
+    background: none; color: var(--danger); padding: 4px 6px; font-weight: 400; font-size: .9rem;
+  }
+  button.link:hover { background: none; text-decoration: underline; }
+
+  /* login */
+  .login { margin-top: 10vh; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px 24px; box-shadow: 0 8px 28px rgba(16,36,43,.10); }
+  .login p.muted { margin-top: 4px; }
+  .login button { width: 100%; margin-top: 20px; }
+  .error { color: var(--danger); margin-top: 12px; min-height: 1.4em; }
+
+  /* app */
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; }
+  .who { font-size: .92rem; color: var(--muted); }
+
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-bottom: 2px solid var(--line); margin-bottom: 16px; }
+  .tab {
+    background: none; color: var(--muted); border-radius: 0; padding: 12px 8px;
+    border-bottom: 4px solid transparent; margin-bottom: -2px; font-weight: 700;
+  }
+  .tab:hover { background: none; color: var(--ink); }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--blue); }
+  .tab[data-tab="team"][aria-selected="true"] { border-bottom-color: var(--red); }
+
+  .panel-note { background: var(--card); border: 1.5px solid var(--line); border-radius: 10px; padding: 16px; }
+  .panel-note .row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; gap: 12px; }
+  #saveState { font-size: .9rem; color: var(--muted); }
+
+  .team-form { background: var(--red-bg); border: 1.5px solid var(--red); border-radius: 10px; padding: 14px; }
+  .team-form textarea { min-height: 80px; }
+  .team-form button { margin-top: 10px; background: var(--red); color: var(--on-red); }
+  .team-form button:hover { background: var(--red); filter: brightness(.93); }
+
+  ul.posts { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
+  .post { background: var(--card); border: 1.5px solid var(--line); border-left: 5px solid var(--red); border-radius: 8px; padding: 12px 14px; }
+  .post .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .88rem; color: var(--muted); }
+  .post .meta strong { color: var(--ink); }
+  .post .text { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 4px; }
+  .empty { text-align: center; padding: 28px 12px; }
+
+
+  /* opening splash */
+  #splash {
+    position: fixed; inset: 0; z-index: 100; background: #ffffff;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+    transition: opacity .6s ease, visibility .6s ease;
+  }
+  #splash.done { opacity: 0; visibility: hidden; }
+  #splash img { width: min(68vw, 280px); height: auto; animation: logoIn 1.2s cubic-bezier(.2,.8,.2,1) both; }
+  #splash .bar { width: min(44vw, 160px); height: 4px; border-radius: 2px; background: #e9e6df; overflow: hidden; animation: barIn .4s .5s both; }
+  #splash .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #dc2a28, #164a8f); animation: barFill 1.5s .6s ease-in-out forwards; }
+  @keyframes logoIn {
+    0% { opacity: 0; transform: translateY(26px) scale(.8); }
+    60% { opacity: 1; transform: translateY(-5px) scale(1.03); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes barIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes barFill { to { width: 100%; } }
+  .brand-logo { display: block; height: auto; background: #fff; border-radius: 8px; }
+  .login .brand-logo { width: 150px; margin: 0 auto 8px; }
+  header.top .brand-logo { width: 54px; }
+  header.top .id { display: flex; align-items: center; gap: 12px; }
+
+
+  /* multi-note boxes, tabs and admin */
+  .tabs { display: flex; }
+  .tab { flex: 1; font-size: .92rem; padding: 12px 4px; }
+  .tab[data-tab="admin"][aria-selected="true"] { border-bottom-color: var(--ink); }
+  header.top .hbtns { display: flex; gap: 8px; flex-shrink: 0; }
+  header.top .hbtns button { padding: 8px 12px; font-size: .9rem; }
+  .intro { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .intro button { flex-shrink: 0; }
+  .notes { display: grid; gap: 12px; }
+  .note { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--blue); border-radius: 8px; padding: 12px; }
+  .note .nt { font-weight: 700; border-width: 0 0 1.5px 0; border-radius: 0; padding: 6px 2px; background: transparent; margin-bottom: 8px; }
+  .note .nb { min-height: 110px; }
+  .note .row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; gap: 12px; }
+  .note .ns { font-size: .88rem; color: var(--muted); }
+  .msg { margin-top: 10px; min-height: 1.4em; font-size: .95rem; color: var(--blue); }
+  .msg.bad { color: var(--danger); }
+  .staffrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-left-color: var(--blue); }
+
+
+  /* file attachments */
+  .files { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .files:empty { display: none; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; border: 1px solid var(--line); border-radius: 999px; padding: 4px 6px 4px 12px; font-size: .88rem; background: var(--paper); color: var(--ink); }
+  .chip a, .chip > span { color: var(--blue); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 190px; }
+  .chip a:hover { text-decoration: underline; }
+  .chip small { color: var(--muted); }
+  .chip button, .team-form .chip button { margin: 0; padding: 0 8px; background: none; color: var(--muted); font-weight: 700; font-size: 1rem; line-height: 1.4; }
+  .chip button:hover, .team-form .chip button:hover { background: none; color: var(--danger); filter: none; }
+  button.attach { background: transparent; color: var(--ink); border: 1.5px solid var(--line); padding: 8px 14px; font-weight: 700; }
+  button.attach:hover { background: var(--card); }
+  .team-form button.attach { margin-top: 10px; background: transparent; color: var(--ink); border: 1.5px solid var(--red); }
+  .team-form button.attach:hover { background: var(--card); filter: none; }
+  .team-form .actions { display: flex; gap: 8px; }
+  .team-form .actions #postBtn { flex: 1; }
+  .note .acts { display: flex; align-items: center; gap: 6px; }
+  .note .row { flex-wrap: wrap; }
+
+
+  /* search and chat */
+  .tab { font-size: .88rem; padding: 12px 2px; }
+  .search { margin-bottom: 12px; }
+  .search input { padding: 12px 16px; border-radius: 999px; }
+  #results { display: grid; gap: 10px; margin-bottom: 16px; }
+  .res { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+  .res:hover, .res:focus-visible { border-color: var(--blue); }
+  .rhead { display: flex; align-items: center; gap: 8px; }
+  .badge { font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .03em; background: var(--blue); color: var(--on-blue); white-space: nowrap; }
+  .badge.team { background: var(--red); color: var(--on-red); }
+  .badge.chat { background: var(--ink); color: var(--paper); }
+  .snip { margin: 4px 0 0; color: var(--muted); font-size: .92rem; overflow-wrap: anywhere; }
+  mark { background: #ffe58a; color: #1d1d1d; border-radius: 3px; padding: 0 2px; }
+  .nores { text-align: center; padding: 24px 12px; }
+  @keyframes flash { 0%, 60% { box-shadow: 0 0 0 3px var(--blue); } 100% { box-shadow: 0 0 0 0 transparent; } }
+  .flash { animation: flash 2.2s ease-out; }
+  .chatlist { height: 50vh; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  .cmsg { display: flex; }
+  .cmsg.me { justify-content: flex-end; }
+  .bubble { max-width: 82%; background: var(--paper); border: 1px solid var(--line); border-radius: 14px 14px 14px 4px; padding: 7px 11px; }
+  .cmsg.me .bubble { background: var(--blue); color: var(--on-blue); border-color: transparent; border-radius: 14px 14px 4px 14px; }
+  .bubble .who { font-size: .78rem; font-weight: 700; color: var(--red); margin-bottom: 2px; }
+  .bubble .mtext { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .bubble .mmeta { display: flex; gap: 10px; justify-content: flex-end; align-items: center; font-size: .72rem; opacity: .8; margin-top: 2px; }
+  .bubble .mmeta button.link { padding: 0; font-size: .72rem; color: inherit; text-decoration: underline; }
+  .chatform { display: flex; gap: 8px; margin-top: 10px; align-items: flex-end; }
+  .chatform textarea { min-height: 46px; max-height: 120px; flex: 1; resize: none; }
+
+
+  /* theme: soft peach and lavender, orange buttons, dark pill tabs */
+  body { background: linear-gradient(165deg, #ffeee4 0%, #f4efff 58%, #ffffff 100%) fixed; }
+  h1, h2 { font-family: inherit; font-weight: 800; letter-spacing: -.01em; }
+  input, textarea { border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+  button { border-radius: 999px; }
+  button.ghost, button.attach, .team-form button.attach { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+  button.ghost:hover, button.attach:hover, .team-form button.attach:hover { background: #faf7fd; }
+  .login, .panel-note, .note, .post, .res, .team-form, .chatlist {
+    border: 1px solid rgba(236, 232, 243, .9); border-radius: 22px; box-shadow: 0 10px 28px rgba(70, 45, 100, .07);
+  }
+  .post, .staffrow { border-radius: 16px; }
+  .note { border-left: 1px solid rgba(236, 232, 243, .9); border-radius: 18px; }
+  .post { border-left: 1px solid rgba(236, 232, 243, .9); }
+  .panel-note.intro { background: #ffe3d3; border-color: transparent; }
+  .panel-note.intro .muted { color: #8b5a49; }
+  .team-form { background: #ece8ff; border-color: transparent; }
+  .team-form .muted { color: #5f5a86; }
+  .tabs { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px; gap: 4px; box-shadow: 0 8px 22px rgba(70, 45, 100, .06); margin-bottom: 16px; }
+  .tab { border-bottom: 0; border-radius: 999px; margin: 0; padding: 10px 4px; color: var(--muted); }
+  .tab[aria-selected="true"], .tab[aria-selected="true"]:hover { background: #1d1b2e; color: #fff; }
+  .search input { border-radius: 999px; background: #fff; box-shadow: 0 6px 18px rgba(70, 45, 100, .05); }
+  .chatlist { background: #fbf9ff; }
+  .bubble { background: #ece8ff; border-color: transparent; }
+  .bubble .who { color: #5b49c9; }
+  .chip { background: #faf7fd; }
+  .badge.chat { background: #1d1b2e; color: #fff; }
+  .login { padding: 28px 24px; }
+
+
+  /* Library */
+  .tabs { overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: 1 0 auto; padding: 10px 14px; }
+  .chips2 { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip2 { background: #fff; color: var(--ink); border: 1px solid var(--line); padding: 8px 14px; font-weight: 600; font-size: .9rem; }
+  .chip2:hover { background: #faf7fd; }
+  .chip2.on { background: #1d1b2e; color: #fff; border-color: #1d1b2e; }
+  .liblist { display: grid; gap: 10px; }
+  .libcount { margin: 4px 0 10px; }
+  .libcard { background: #fff; border: 1px solid rgba(236, 232, 243, .9); border-radius: 16px; padding: 12px 14px; box-shadow: 0 6px 18px rgba(70, 45, 100, .06); }
+  details.libcard > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  details.libcard > summary::-webkit-details-marker { display: none; }
+  details.libcard > summary::after { content: "+"; margin-left: auto; color: var(--muted); font-weight: 400; font-size: 1.2rem; }
+  details.libcard[open] > summary::after { content: "−"; }
+  .lt { font-weight: 700; overflow-wrap: anywhere; }
+  .lbadge { background: #ffe3d3; color: #8b3a1f; border-radius: 999px; padding: 1px 9px; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+  .lsec { margin-top: 10px; }
+  .lh { font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
+  .ll { overflow-wrap: anywhere; font-size: .94rem; padding: 2px 0; }
+  .ll a, .kv a, .libline a { color: var(--blue); }
+  .lsecret { background: #fff1f0; border-radius: 10px; padding: 8px 10px; }
+  .lsecret .lh { color: var(--danger); }
+  .rowcard .kv { display: flex; gap: 8px; margin-top: 4px; font-size: .92rem; }
+  .rowcard .k { color: var(--muted); min-width: 34%; flex-shrink: 0; }
+  .rowcard .v { overflow-wrap: anywhere; }
+  .hid { color: var(--muted); font-style: italic; }
+  .libline { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; overflow-wrap: anywhere; }
+  .prep { border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-top: 10px; background: #fffdfb; }
+  .prep input[type="text"], .prep input:not([type]) { margin: 6px 0 8px; }
+  .chk { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-weight: 500; }
+  .chk input { width: auto; }
+
+
+  /* Library editing */
+  .libtools { display: flex; gap: 8px; margin: 8px 0; }
+  .libtools button { padding: 8px 16px; font-size: .9rem; }
+  .lact { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+  .lact button.ghost { padding: 6px 16px; font-size: .88rem; }
+  .editor { margin: 8px 0 14px; }
+  .editor label { display: block; font-weight: 600; font-size: .9rem; margin: 10px 0 4px; }
+  .editor textarea { min-height: 64px; }
+  .editor .actions { display: flex; gap: 8px; margin-top: 12px; }
+
+
+  /* ===== layouts: phone (default), tablet, desktop ===== */
+  .login { max-width: 440px; margin-left: auto; margin-right: auto; }
+
+  @media (min-width: 700px) {
+    .wrap { max-width: 880px; padding: 24px 28px; }
+    .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .liblist { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    #results { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    #staffList { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .chatlist { height: 56vh; }
+    .editor, #staffForm { max-width: 640px; }
+    #libAdmin { max-width: 760px; }
+  }
+
+  @media (min-width: 980px) {
+    .wrap { max-width: 1240px; padding: 28px 36px; }
+    header.top { padding-bottom: 20px; }
+    header.top .brand-logo { width: 64px; }
+    h1 { font-size: 1.8rem; }
+
+    /* sidebar on the left, content on the right */
+    #appView { display: grid; grid-template-columns: 250px minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 36px; align-items: start; }
+    #appView > header.top { grid-column: 1 / -1; grid-row: 1; }
+    #appView > .search { grid-column: 1; grid-row: 2; margin-bottom: 14px; }
+    #appView > .tabs { grid-column: 1; grid-row: 3; flex-direction: column; border-radius: 24px; padding: 8px; gap: 4px; overflow: visible; }
+    #appView > .tab, #appView > .tabs .tab { flex: 0 0 auto; width: 100%; text-align: left; padding: 13px 20px; font-size: .95rem; }
+    #appView > [role="tabpanel"], #appView > #results { grid-column: 2; grid-row: 2 / 5; min-width: 0; }
+
+    .notes { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+    .liblist { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
+    #results { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+    #staffList { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+    .chatlist { height: 62vh; }
+    .bubble { max-width: 68%; }
+
+    /* team notepad: write on the left, read on the right */
+    #paneTeam { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 24px; align-items: start; }
+    #paneTeam > .team-form { grid-column: 1; grid-row: 1; }
+    #paneTeam > .posts { grid-column: 2; grid-row: 1; margin-top: 0; }
+    #paneTeam > #teamEmpty { grid-column: 2; grid-row: 1; }
+    #paneAdmin { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 24px; align-items: start; }
+    #paneAdmin > #staffForm { grid-column: 1; grid-row: 1 / span 3; max-width: none; }
+    #paneAdmin > h2 { grid-column: 2; grid-row: 1; margin: 0; }
+    #paneAdmin > #staffList { grid-column: 2; grid-row: 2; margin-top: 0; }
+    #paneAdmin > #staffEmpty { grid-column: 2; grid-row: 2; }
+  }
+
+
+  /* ===== Sense theme (glass, pastel, orange orb). Classic = the styles above. Toggle: body.sense ===== */
+  .orb { display: inline-block; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #ffd6c4 0%, #ff8a5c 45%, #e4552f 100%); box-shadow: 0 8px 20px rgba(228, 85, 47, .35), inset -4px -6px 12px rgba(160, 40, 20, .25); }
+  #greet { display: none; }
+  .creds { margin-top: 10px; }
+  .creds .credbtn { background: transparent; color: var(--muted); border: 1px dashed var(--line); padding: 6px 14px; font-size: .88rem; font-weight: 600; }
+  .creds .credbtn:hover { background: transparent; color: var(--ink); }
+  .credbox { margin-top: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: rgba(250, 247, 253, .7); }
+  .credbox label { margin: 6px 0 4px; font-size: .8rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .credbox .cr { display: flex; gap: 6px; align-items: center; }
+  .credbox .cr input { flex: 1; min-width: 0; padding: 9px 12px; }
+  .credbox .cr button { padding: 8px 12px; font-size: .82rem; flex-shrink: 0; }
+  .credbox .opt { font-weight: 400; text-transform: none; letter-spacing: 0; }
+  #themeBtn { white-space: nowrap; }
+
+  body.sense { --paper: #f7e9ee; --line: rgba(255, 255, 255, .75); --blue: #ef6a3c; --blue-dark: #d9562a; --ink: #2a2230; --muted: #7d7285; --red: #8a63d2; --red-bg: rgba(255, 255, 255, .5);
+    background: linear-gradient(180deg, #ecd3d6 0%, #f6c9cf 45%, #e3c2ee 80%, #cfb0f1 100%) fixed; }
+  body.sense h1 { font-size: 1.35rem; }
+  body.sense .login, body.sense .panel-note, body.sense .note, body.sense .post, body.sense .res, body.sense .team-form, body.sense .chatlist, body.sense .libcard, body.sense .prep, body.sense .libline {
+    background: rgba(255, 255, 255, .5); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, .8); border-radius: 26px; box-shadow: 0 12px 34px rgba(120, 70, 120, .12), inset 0 1px 0 rgba(255, 255, 255, .7); }
+  body.sense .post, body.sense .staffrow, body.sense .libcard, body.sense .prep, body.sense .libline { border-radius: 20px; }
+  body.sense .panel-note.intro { background: rgba(255, 255, 255, .55); }
+  body.sense .panel-note.intro .muted, body.sense .team-form .muted { color: var(--muted); }
+  body.sense .team-form { background: rgba(255, 255, 255, .5); }
+  body.sense input, body.sense textarea { background: rgba(255, 255, 255, .75); border: 1px solid rgba(255, 255, 255, .9); border-radius: 18px; }
+  body.sense .note .nt { background: transparent; border: 0; border-bottom: 1px solid rgba(125, 114, 133, .25); border-radius: 0; font-size: 1.05rem; }
+  body.sense button:not(.ghost):not(.link):not(.attach):not(.chip2):not(.tab):not(.credbtn):not(.chip button) { background: linear-gradient(135deg, #ff8a5c, #ef5a2c); color: #fff; box-shadow: 0 6px 16px rgba(239, 90, 44, .3); }
+  body.sense button.ghost, body.sense button.attach, body.sense .team-form button.attach, body.sense .chip2 { background: rgba(255, 255, 255, .8); border: 1px solid rgba(255, 255, 255, .9); color: var(--ink); }
+  body.sense .tabs { background: rgba(255, 255, 255, .45); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, .8); box-shadow: 0 10px 28px rgba(120, 70, 120, .1); }
+  body.sense .tab[aria-selected="true"], body.sense .tab[aria-selected="true"]:hover { background: #fff; color: var(--ink); box-shadow: 0 4px 14px rgba(120, 70, 120, .14); }
+  body.sense .tab:hover { color: var(--ink); }
+  body.sense .chip2.on { background: #fff; color: var(--ink); border-color: #fff; box-shadow: 0 4px 12px rgba(120, 70, 120, .15); }
+  body.sense .search input { background: rgba(255, 255, 255, .7); box-shadow: none; }
+  body.sense .chatlist { background: rgba(255, 255, 255, .4); }
+  body.sense .bubble { background: rgba(255, 255, 255, .8); }
+  body.sense .cmsg.me .bubble { background: linear-gradient(135deg, #ff8a5c, #ef5a2c); }
+  body.sense .bubble .who { color: #8a63d2; }
+  body.sense .chip { background: rgba(255, 255, 255, .8); }
+  body.sense .badge.chat { background: #2a2230; }
+  body.sense .lbadge { background: rgba(255, 255, 255, .8); color: #b3441f; }
+  body.sense .lsecret { background: rgba(255, 255, 255, .7); }
+  body.sense .credbox { background: rgba(255, 255, 255, .55); border-color: rgba(255, 255, 255, .85); }
+  body.sense .credbtn { border-color: rgba(125, 114, 133, .35); }
+  body.sense #greet { display: block; text-align: center; padding: 22px 16px; margin-bottom: 14px; }
+  body.sense #greet .orb { margin-bottom: 8px; }
+  body.sense #greet h2 { font-size: 1.45rem; font-weight: 500; line-height: 1.25; margin: 0; }
+  body.sense #greet h2 b { font-weight: 800; }
+  body.sense #greet p { margin-top: 6px; }
+  body.sense header.top .brand-logo { border-radius: 50%; }
+  @media (min-width: 980px) {
+    body.sense #appView > .tabs::before { content: "GENERAL"; display: block; font-size: .68rem; letter-spacing: .08em; color: var(--muted); padding: 8px 18px 4px; font-weight: 700; }
+    body.sense #appView > .tabs { border-radius: 28px; position: sticky; top: 16px; }
+    body.sense #greet { padding: 28px; }
+  }
+
+
+  /* show / hide password on sign in */
+  .pwwrap { position: relative; }
+  .pwwrap input { padding-right: 52px; }
+  .login .pwwrap .eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: auto; margin: 0; padding: 8px; display: flex; background: none !important; box-shadow: none !important; color: var(--muted) !important; border-radius: 50%; }
+  .login .pwwrap .eye:hover { color: var(--ink) !important; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body class="sense">
+<script>try { if (localStorage.getItem("theme") === "classic") document.body.classList.remove("sense"); } catch (e) {}</script>
+<div id="splash" aria-hidden="true">
+  <img id="splashLogo" alt="" src="data:image/png;base64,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">
+  <div class="bar"><i></i></div>
+</div>
+<script>
+  (function () {
+    var s = document.getElementById("splash");
+    window.__logo = document.getElementById("splashLogo").src;
+    var seen = false;
+    try { seen = sessionStorage.getItem("splashShown") === "1"; } catch (e) {}
+    if (seen) { s.remove(); return; }
+    try { sessionStorage.setItem("splashShown", "1"); } catch (e) {}
+    setTimeout(function () { s.classList.add("done"); }, 2600);
+    setTimeout(function () { s.remove(); }, 3400);
+  })();
+</script>
+<div class="wrap">
+
+  <!-- LOGIN -->
+  <section id="loginView" class="login hidden" aria-labelledby="loginTitle">
+    <img class="brand-logo" data-logo alt="Akbar Travels">
+    <h1 id="loginTitle" style="text-align:center">Staff sign in</h1>
+    <p class="muted">Use the staff ID and password given to you by the manager.</p>
+    <label for="staffId">Staff ID</label>
+    <input id="staffId" autocomplete="username" autocapitalize="none" spellcheck="false" inputmode="text">
+    <label for="password">Password</label>
+    <div class="pwwrap"><input id="password" type="password" autocomplete="current-password"><button type="button" id="pwToggle" class="eye" aria-label="Show password"><svg class="i-on" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="i-off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19c-7 0-11-7-11-7a19.8 19.8 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 7 11 7a19.9 19.9 0 0 1-3.17 4.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg></button></div>
+    <button id="loginBtn" class="primary">Sign in</button>
+    <p id="loginError" class="error" role="alert"></p>
+  </section>
+
+  <!-- APP -->
+  <section id="appView" class="hidden">
+    <header class="top">
+      <div class="id">
+        <img class="brand-logo" data-logo alt="Akbar Travels">
+        <div>
+          <h1>Staff notes</h1>
+          <p class="who">Signed in as <strong id="whoName"></strong></p>
+        </div>
+      </div>
+      <div class="hbtns">
+        <button id="themeBtn" class="ghost" type="button" aria-label="Switch theme">Classic</button>
+        <button id="logoutBtn" class="ghost">Logout</button>
+      </div>
+    </header>
+
+    <div class="search">
+      <input id="q" type="search" placeholder="Search everything" aria-label="Search notes, files, team posts and chat" autocomplete="off">
+    </div>
+    <div id="results" class="hidden" aria-live="polite"></div>
+
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="tab" role="tab" data-tab="mine" aria-selected="true" id="tabMine">Notes</button>
+      <button class="tab" role="tab" data-tab="team" aria-selected="false" id="tabTeam">Team</button>
+      <button class="tab" role="tab" data-tab="chat" aria-selected="false" id="tabChat">Chat</button>
+      <button class="tab" role="tab" data-tab="lib" aria-selected="false" id="tabLib">Library</button>
+      <button class="tab hidden" role="tab" data-tab="admin" aria-selected="false" id="tabAdmin">Staff</button>
+    </div>
+
+    <!-- private notes: many separate boxes -->
+    <div id="paneMine" role="tabpanel" aria-labelledby="tabMine">
+      <div id="greet" class="panel-note"><span class="orb" aria-hidden="true"></span><h2 id="greetText"></h2><p class="muted">Your private notes, logins and passwords in one calm place.</p></div>
+      <div class="panel-note intro">
+        <div>
+          <h2>Only you can see these</h2>
+          <p class="muted">Make as many notes as you need. Each note is its own box. Files up to 3 MB; photos shrink automatically.</p>
+        </div>
+        <button id="addNote" class="primary">Add note</button>
+      </div>
+      <div id="noteList" class="notes"></div>
+      <p id="noteEmpty" class="muted empty hidden">No notes yet. Tap Add note to start one.</p>
+    </div>
+
+    <!-- shared team notepad -->
+    <div id="paneTeam" role="tabpanel" aria-labelledby="tabTeam" class="hidden">
+      <form id="teamForm" class="team-form">
+        <h2>Visible to all staff</h2>
+        <label for="teamText" class="muted" style="margin-top:8px;font-weight:400">Note (optional if you attach a file). Files up to 3 MB; photos shrink automatically.</label>
+        <textarea id="teamText" maxlength="1000" placeholder="Shift swaps, reminders, handover notes"></textarea>
+        <div id="teamFiles" class="files"></div>
+        <input type="file" id="teamFile" multiple hidden>
+        <p id="teamErr" class="msg bad" role="alert"></p>
+        <div class="actions">
+          <button type="button" id="teamAttach" class="attach">Attach file</button>
+          <button type="submit" id="postBtn">Post to team</button>
+        </div>
+      </form>
+      <ul id="posts" class="posts"></ul>
+      <p id="teamEmpty" class="muted empty hidden">No team notes yet. Post the first one above.</p>
+    </div>
+
+    <!-- group chat -->
+    <div id="paneChat" role="tabpanel" aria-labelledby="tabChat" class="hidden">
+      <h2>Team chat</h2>
+      <p class="muted" style="margin-bottom:10px">Only the admin and the staff the admin added can see this chat.</p>
+      <div id="chatList" class="chatlist" aria-live="polite"></div>
+      <p id="chatEmpty" class="muted empty hidden">No messages yet. Say hello to the team.</p>
+      <form id="chatForm" class="chatform">
+        <textarea id="chatText" rows="1" maxlength="500" placeholder="Type a message" aria-label="Message"></textarea>
+        <button type="submit" id="chatSend">Send</button>
+      </form>
+    </div>
+
+    <!-- Library: airline contacts and reference sheets, controlled by the admin -->
+    <div id="paneLib" role="tabpanel" aria-labelledby="tabLib" class="hidden">
+      <h2>Library</h2>
+      <p class="muted" style="margin-bottom:10px">Airline contacts, rules and reference sheets shared by the admin.</p>
+      <p id="libMsg" class="msg bad" role="status"></p>
+      <div id="libChips" class="chips2"></div>
+      <p id="libEmpty" class="muted empty hidden">Nothing is shared with you yet. Ask the admin.</p>
+      <div id="libViewWrap" class="hidden">
+        <h2 id="libTitle" style="margin-top:14px"></h2>
+        <div class="libtools">
+          <button type="button" id="libEditBtn" class="ghost hidden">Edit this section</button>
+          <button type="button" id="libAddBtn" class="primary hidden">Add</button>
+        </div>
+        <div id="libEditor"></div>
+        <input id="libQ" type="search" placeholder="Search in this section" aria-label="Search in this section" autocomplete="off" style="margin:8px 0 10px">
+        <div id="libBody"></div>
+      </div>
+
+      <div id="libAdmin" class="panel-note hidden" style="margin-top:22px">
+        <h2>Manage library (admin only)</h2>
+        <p class="muted">Choose an Excel file. The page reads it here on your phone, then you pick which sheets to save. Passwords found in a sheet are stored separately and are hidden from staff unless you allow them. Choosing a sheet with the same title replaces the old one.</p>
+        <button type="button" id="libPick" class="primary" style="margin-top:12px">Choose Excel file</button>
+        <input type="file" id="libFile" accept=".xlsx,.xls" hidden>
+        <p id="libImpMsg" class="msg" role="status"></p>
+        <div id="libPrep"></div>
+        <button type="button" id="libImport" class="primary hidden" style="width:100%;margin-top:12px">Import selected sheets</button>
+        <h2 style="font-size:1rem;margin-top:20px">Saved sections</h2>
+        <div id="libManage"></div>
+      </div>
+    </div>
+
+    <!-- admin only -->
+    <div id="paneAdmin" role="tabpanel" aria-labelledby="tabAdmin" class="hidden">
+      <form id="staffForm" class="panel-note" autocomplete="off">
+        <h2>Add a staff login</h2>
+        <p class="muted">Give the staff member their ID and password.</p>
+        <label for="sName">Name</label>
+        <input id="sName" maxlength="40" placeholder="Anu Raj">
+        <label for="sId">Staff ID</label>
+        <input id="sId" maxlength="20" autocapitalize="none" spellcheck="false" placeholder="anu">
+        <label for="sPw">Password (6 or more characters)</label>
+        <input id="sPw" type="text" autocapitalize="none" spellcheck="false">
+        <button type="submit" id="staffBtn" class="primary" style="width:100%;margin-top:16px">Create staff login</button>
+        <p id="staffMsg" class="msg" role="status"></p>
+      </form>
+      <h2 style="margin-top:20px">Current staff</h2>
+      <ul id="staffList" class="posts"></ul>
+      <p id="staffEmpty" class="muted empty hidden">No staff added yet.</p>
+
+    </div>
+  </section>
+</div>
+
+<script type="module">
+  import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged }
+    from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc, addDoc, deleteDoc, collection, getDocs, query, orderBy, limit,
+           onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+  // ============ 1. PASTE YOUR FIREBASE CONFIG HERE ============
+  // Firebase console > Project settings > Your apps > Web app > Config
+  const firebaseConfig = {
+    apiKey: "AIzaSyC2Pum08GRMkjqJB-DjXkdJHPFolhvk89c",
+    authDomain: "akbar-stafflogin.firebaseapp.com",
+    projectId: "akbar-stafflogin",
+    appId: "1:342323919099:web:dd1bc323fa9032c957d85e"
+  };
+  // Staff IDs become emails like  anu@staff.breakboard.app
+  const EMAIL_DOMAIN = "staff.breakboard.app";
+  // ============================================================
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const $ = (id) => document.getElementById(id);
+  document.querySelectorAll("[data-logo]").forEach((i) => { i.src = window.__logo || ""; });
+
+
+  // ---------- theme: Sense (new) or Classic (old) ----------
+  function applyTheme(sense) {
+    document.body.classList.toggle("sense", sense);
+    $("themeBtn").textContent = sense ? "Classic" : "Sense";
+    $("themeBtn").setAttribute("aria-label", sense ? "Switch to Classic theme" : "Switch to Sense theme");
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", sense ? "#f6c9cf" : "#fff1e8");
+    try { localStorage.setItem("theme", sense ? "sense" : "classic"); } catch (e) {}
+  }
+  applyTheme(document.body.classList.contains("sense"));
+  $("themeBtn").addEventListener("click", () => applyTheme(!document.body.classList.contains("sense")));
+  function drawGreeting() {
+    const h = new Date().getHours();
+    const g = h < 12 ? "Good Morning" : h < 17 ? "Good Afternoon" : "Good Evening";
+    const el = $("greetText"); el.textContent = "";
+    const b = document.createElement("b"); b.textContent = staffName + ",";
+    el.append(document.createTextNode(g + " "), b, document.createTextNode(" what's on your mind?"));
+  }
+
+  let currentUser = null, staffName = "", isAdmin = false, unsubTeam = null, unsubStaff = null, unsubChat = null;
+  let currentTab = "mine", teamIndex = [], chatIndex = [];
+  const noteRefs = new Map();
+  const dirty = new Set();
+  const idFromEmail = (email) => (email || "").split("@")[0];
+
+  // ---------- sign in / out ----------
+  $("loginBtn").addEventListener("click", login);
+  $("password").addEventListener("keydown", (e) => { if (e.key === "Enter") login(); });
+  $("logoutBtn").addEventListener("click", () => signOut(auth));
+
+  async function login() {
+    const id = $("staffId").value.trim().toLowerCase().replace(/\s+/g, "");
+    const pw = $("password").value;
+    $("loginError").textContent = "";
+    if (!id || !pw) { $("loginError").textContent = "Enter your staff ID and password."; return; }
+    $("loginBtn").disabled = true;
+    try {
+      await signInWithEmailAndPassword(auth, `${id}@${EMAIL_DOMAIN}`, pw);
+      $("password").value = "";
+    } catch (err) {
+      $("loginError").textContent = "Staff ID or password is wrong. Check both and try again.";
+    } finally { $("loginBtn").disabled = false; }
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    currentUser = user;
+    if (unsubTeam) { unsubTeam(); unsubTeam = null; }
+    if (unsubStaff) { unsubStaff(); unsubStaff = null; }
+    if (unsubChat) { unsubChat(); unsubChat = null; }
+    if (!user) {
+      $("appView").classList.add("hidden");
+      $("loginView").classList.remove("hidden");
+      $("noteList").innerHTML = ""; $("posts").innerHTML = ""; $("staffList").innerHTML = ""; $("chatList").innerHTML = "";
+      noteRefs.clear(); teamIndex = []; chatIndex = []; $("q").value = ""; setSearching(false); resetLibrary();
+      dirty.clear(); isAdmin = false;
+      return;
+    }
+    try {
+      const [a, s] = await Promise.all([getDoc(doc(db, "admins", user.uid)), getDoc(doc(db, "staff", user.uid))]);
+      isAdmin = a.exists();
+      if (!isAdmin && !s.exists()) {
+        $("loginError").textContent = "This login is not active. Ask the manager.";
+        await signOut(auth);
+        return;
+      }
+      staffName = (s.exists() && s.data().name) || idFromEmail(user.email);
+    } catch (e) {
+      $("loginError").textContent = "Could not check your login. Check your connection.";
+      await signOut(auth);
+      return;
+    }
+    $("whoName").textContent = staffName; drawGreeting();
+    $("loginView").classList.add("hidden");
+    $("appView").classList.remove("hidden");
+    $("tabAdmin").classList.toggle("hidden", !isAdmin);
+    selectTab("mine");
+    loadNotes();
+    listenTeam();
+    listenChat();
+    if (isAdmin) listenStaff();
+  });
+
+  // ---------- tabs ----------
+  const panes = { mine: "paneMine", team: "paneTeam", chat: "paneChat", lib: "paneLib", admin: "paneAdmin" };
+  function selectTab(which) {
+    currentTab = which;
+    document.querySelectorAll(".tab").forEach((x) => x.setAttribute("aria-selected", x.dataset.tab === which ? "true" : "false"));
+    Object.entries(panes).forEach(([k, id]) => $(id).classList.toggle("hidden", k !== which));
+    if (which === "chat") setTimeout(scrollChat, 0);
+    if (which === "lib") openLibrary();
+  }
+  document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => selectTab(t.dataset.tab)));
+
+  // ---------- file helpers (files are stored in Firestore, no paid plan needed) ----------
+  const MAX_BYTES = 3 * 1024 * 1024;   // 3 MB per file
+  const CHUNK = 600000;                // base64 characters per chunk document (must be divisible by 4)
+  const fileBase = (scope) => scope === "team" ? ["teamFiles"] : ["staffNotes", currentUser.uid, "files"];
+
+  // Phone photos are shrunk automatically so they fit
+  async function shrinkImage(file) {
+    if (!file.type.startsWith("image/") || file.size < 300 * 1024) return file;
+    try {
+      const bmp = await createImageBitmap(file);
+      const s = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.8));
+      if (blob && blob.size < file.size) return new File([blob], file.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" });
+    } catch (e) {}
+    return file;
+  }
+  const toBase64 = (blob) => new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(String(r.result).split(",")[1] || "");
+    r.onerror = () => rej(r.error);
+    r.readAsDataURL(blob);
+  });
+  const b64ToBytes = (s) => { const bin = atob(s); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; };
+
+  async function removeFile(a) {
+    if (!a || !a.id) return;
+    try {
+      for (let i = 0; i < (a.chunks || 0); i++) await deleteDoc(doc(db, ...fileBase(a.scope), a.id, "chunks", String(i)));
+      await deleteDoc(doc(db, ...fileBase(a.scope), a.id));
+    } catch (e) {}
+  }
+  async function uploadFile(file, scope) {
+    if (file.size > MAX_BYTES) throw new Error("big");
+    const b64 = await toBase64(file);
+    const n = Math.max(1, Math.ceil(b64.length / CHUNK));
+    const id = doc(collection(db, ...fileBase(scope))).id;
+    const type = file.type || "application/octet-stream";
+    await setDoc(doc(db, ...fileBase(scope), id), { uid: currentUser.uid, name: file.name, type, size: file.size, chunks: n, createdAt: serverTimestamp() });
+    const att = { id, name: file.name, size: file.size, type, chunks: n, scope };
+    try {
+      for (let i = 0; i < n; i++) await setDoc(doc(db, ...fileBase(scope), id, "chunks", String(i)), { data: b64.slice(i * CHUNK, (i + 1) * CHUNK) });
+    } catch (e) { await removeFile(att); throw e; }
+    return att;
+  }
+  async function downloadFile(a) {
+    const parts = [];
+    for (let i = 0; i < a.chunks; i++) {
+      const s = await getDoc(doc(db, ...fileBase(a.scope), a.id, "chunks", String(i)));
+      if (!s.exists()) throw new Error("missing");
+      parts.push(b64ToBytes(s.data().data));
+    }
+    const url = URL.createObjectURL(new Blob(parts, { type: a.type }));
+    const link = document.createElement("a");
+    link.href = url; link.download = a.name;
+    document.body.append(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+
+  const fmtSize = (n) => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + " KB" : (n / 1048576).toFixed(1) + " MB";
+  function fileChip(a, onRemove) {
+    const chip = document.createElement("span");
+    chip.className = "chip";
+    const label = document.createElement(a.id ? "a" : "span");
+    label.textContent = a.name;
+    if (a.id) {
+      label.href = "#";
+      label.addEventListener("click", async (e) => {
+        e.preventDefault();
+        label.textContent = "Loading…";
+        try { await downloadFile(a); } catch (err) { alert("Could not open this file. Try again."); }
+        label.textContent = a.name;
+      });
+    }
+    const size = document.createElement("small");
+    size.textContent = fmtSize(a.size || 0);
+    chip.append(label, size);
+    if (onRemove) {
+      const x = document.createElement("button");
+      x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "Remove " + a.name);
+      x.addEventListener("click", onRemove);
+      chip.append(x);
+    }
+    return chip;
+  }
+  const FILE_ACCEPT = ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,image/*";
+
+  // ---------- private notes: many boxes, each its own document ----------
+  const notesCol = () => collection(db, "staffNotes", currentUser.uid, "notes");
+  const toggleEmpty = () => $("noteEmpty").classList.toggle("hidden", $("noteList").children.length > 0);
+
+  async function loadNotes() {
+    $("noteList").innerHTML = ""; noteRefs.clear();
+    try {
+      const snap = await getDocs(query(notesCol(), orderBy("updatedAt", "desc")));
+      snap.forEach((d) => addCard(d.id, d.data(), false));
+    } catch (e) {
+      $("noteEmpty").textContent = "Could not load your notes. Check your connection.";
+    }
+    toggleEmpty();
+  }
+
+  function addCard(id, data, atTop) {
+    const card = document.createElement("div");
+    card.className = "note";
+    const title = document.createElement("input");
+    title.className = "nt"; title.maxLength = 80; title.placeholder = "Title"; title.setAttribute("aria-label", "Note title");
+    title.value = data.title || "";
+    const body = document.createElement("textarea");
+    body.className = "nb"; body.placeholder = "Write here"; body.setAttribute("aria-label", "Note text");
+    body.value = data.text || "";
+    // optional login details (Login ID + Password)
+    const creds = document.createElement("div");
+    creds.className = "creds";
+    const credBtn = document.createElement("button");
+    credBtn.type = "button"; credBtn.className = "credbtn";
+    const credBox = document.createElement("div");
+    credBox.className = "credbox hidden";
+    const mkField = (label, type, val, ac) => {
+      const l = document.createElement("label"); l.textContent = label;
+      const opt = document.createElement("span"); opt.className = "opt"; opt.textContent = " (optional)"; l.append(opt);
+      const r = document.createElement("div"); r.className = "cr";
+      const i = document.createElement("input"); i.type = type; i.value = val || ""; i.maxLength = 200; i.autocomplete = ac; i.spellcheck = false; i.autocapitalize = "none"; i.setAttribute("aria-label", label);
+      const copy = document.createElement("button"); copy.type = "button"; copy.className = "ghost"; copy.textContent = "Copy";
+      copy.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(i.value); copy.textContent = "Copied"; } catch (e) { i.select(); copy.textContent = "Select"; }
+        setTimeout(() => { copy.textContent = "Copy"; }, 1400);
+      });
+      r.append(i, copy);
+      credBox.append(l, r);
+      return { i, r };
+    };
+    const lid = mkField("Login ID", "text", data.loginId, "off");
+    const pw = mkField("Password", "password", data.password, "new-password");
+    const showPw = document.createElement("button");
+    showPw.type = "button"; showPw.className = "ghost"; showPw.textContent = "Show";
+    showPw.addEventListener("click", () => {
+      const hide = pw.i.type === "password";
+      pw.i.type = hide ? "text" : "password"; showPw.textContent = hide ? "Hide" : "Show";
+    });
+    pw.r.insertBefore(showPw, pw.r.lastChild);
+    creds.append(credBtn, credBox);
+    const hasCreds = () => !!(lid.i.value || pw.i.value);
+    const drawCreds = (open) => {
+      credBox.classList.toggle("hidden", !open);
+      credBtn.textContent = open ? "Hide login details" : (hasCreds() ? "Show login details" : "+ Add login details");
+    };
+    credBtn.addEventListener("click", () => drawCreds(credBox.classList.contains("hidden")));
+    drawCreds(false);
+    const files = document.createElement("div");
+    files.className = "files";
+    const fin = document.createElement("input");
+    fin.type = "file"; fin.multiple = true; fin.hidden = true; fin.accept = FILE_ACCEPT;
+    const row = document.createElement("div");
+    row.className = "row";
+    const status = document.createElement("span");
+    status.className = "ns"; status.textContent = "Saved";
+    const attach = document.createElement("button");
+    attach.type = "button"; attach.className = "attach"; attach.textContent = "Attach file";
+    const del = document.createElement("button");
+    del.className = "link"; del.textContent = "Delete note";
+    const acts = document.createElement("span");
+    acts.className = "acts"; acts.append(attach, del);
+    row.append(status, acts);
+    card.append(title, body, creds, files, row, fin);
+    atTop ? $("noteList").prepend(card) : $("noteList").append(card);
+
+    const atts = Array.isArray(data.attachments) ? data.attachments.slice() : [];
+    function drawFiles() {
+      files.innerHTML = "";
+      atts.forEach((a, i) => files.append(fileChip(a, async () => {
+        if (!confirm("Remove this file?")) return;
+        atts.splice(i, 1); await removeFile(a); drawFiles(); save();
+      })));
+    }
+    noteRefs.set(id, { card, title, body, atts, lid: lid.i });
+    drawFiles();
+
+    let timer;
+    async function save() {
+      status.textContent = "Saving…";
+      try {
+        await setDoc(doc(notesCol(), id), { title: title.value, text: body.value, loginId: lid.i.value, password: pw.i.value, attachments: atts, updatedAt: serverTimestamp() });
+        dirty.delete(id); status.textContent = "Saved";
+      } catch (e) { status.textContent = "Save failed. Try again."; }
+    }
+    const changed = () => { dirty.add(id); status.textContent = "Unsaved changes"; clearTimeout(timer); timer = setTimeout(save, 1500); };
+    title.addEventListener("input", changed);
+    body.addEventListener("input", changed);
+    lid.i.addEventListener("input", changed);
+    pw.i.addEventListener("input", changed);
+
+    attach.addEventListener("click", () => fin.click());
+    fin.addEventListener("change", async () => {
+      const chosen = Array.from(fin.files); fin.value = "";
+      if (!chosen.length) return;
+      attach.disabled = true; status.textContent = "Uploading…";
+      let err = null;
+      try {
+        for (const f0 of chosen) {
+          const f = await shrinkImage(f0);
+          if (f.size > MAX_BYTES) { err = new Error("big"); continue; }
+          atts.push(await uploadFile(f, "private"));
+        }
+      } catch (e) { err = e; }
+      drawFiles(); await save();
+      if (err) status.textContent = err.message === "big" ? "A file is over 3 MB and was skipped." : "Upload failed. Try again.";
+      attach.disabled = false;
+    });
+
+    del.addEventListener("click", async () => {
+      if (!confirm("Delete this note and its files?")) return;
+      clearTimeout(timer);
+      try {
+        await deleteDoc(doc(notesCol(), id));
+        for (const a of atts) await removeFile(a);
+        dirty.delete(id); noteRefs.delete(id); card.remove(); toggleEmpty();
+      } catch (e) { status.textContent = "Could not delete. Try again."; }
+    });
+    return title;
+  }
+
+  $("addNote").addEventListener("click", async () => {
+    const id = doc(notesCol()).id;
+    try {
+      await setDoc(doc(notesCol(), id), { title: "", text: "", loginId: "", password: "", attachments: [], updatedAt: serverTimestamp() });
+      const t = addCard(id, {}, true);
+      toggleEmpty(); t.focus();
+    } catch (e) { alert("Could not add a note. Check your connection."); }
+  });
+  window.addEventListener("beforeunload", (e) => { if (dirty.size) { e.preventDefault(); e.returnValue = ""; } });
+
+  // ---------- team notepad (text and files are both optional, but not both empty) ----------
+  let pending = [];
+  $("teamFile").accept = FILE_ACCEPT;
+  function drawPending() {
+    const box = $("teamFiles");
+    box.innerHTML = "";
+    pending.forEach((f, i) => box.append(fileChip({ name: f.name, size: f.size }, () => { pending.splice(i, 1); drawPending(); })));
+  }
+  $("teamAttach").addEventListener("click", () => $("teamFile").click());
+  $("teamFile").addEventListener("change", async () => {
+    $("teamErr").textContent = "";
+    const chosen = Array.from($("teamFile").files); $("teamFile").value = "";
+    for (const f0 of chosen) {
+      const f = await shrinkImage(f0);
+      if (f.size > MAX_BYTES) { $("teamErr").textContent = `${f0.name} is over 3 MB.`; continue; }
+      if (pending.length >= 5) { $("teamErr").textContent = "You can attach up to 5 files per post."; break; }
+      pending.push(f);
+    }
+    drawPending();
+  });
+
+  $("teamForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    $("teamErr").textContent = "";
+    const text = $("teamText").value.trim();
+    if (!text && !pending.length) { $("teamErr").textContent = "Write a note or attach a file."; return; }
+    if (!currentUser) return;
+    $("postBtn").disabled = true; $("teamAttach").disabled = true;
+    $("postBtn").textContent = pending.length ? "Uploading…" : "Posting…";
+    const uploaded = [];
+    try {
+      for (const f of pending) uploaded.push(await uploadFile(f, "team"));
+      await addDoc(collection(db, "teamNotes"), { text, attachments: uploaded, uid: currentUser.uid, author: staffName, createdAt: serverTimestamp() });
+      $("teamText").value = ""; pending = []; drawPending();
+    } catch (err) {
+      for (const a of uploaded) await removeFile(a);
+      $("teamErr").textContent = "Could not post. Check your connection and try again.";
+    } finally {
+      $("postBtn").disabled = false; $("teamAttach").disabled = false; $("postBtn").textContent = "Post to team";
+    }
+  });
+
+  function listenTeam() {
+    const q = query(collection(db, "teamNotes"), orderBy("createdAt", "desc"), limit(100));
+    unsubTeam = onSnapshot(q, (snap) => {
+      const list = $("posts");
+      list.innerHTML = "";
+      $("teamEmpty").classList.toggle("hidden", !snap.empty);
+      teamIndex = [];
+      snap.forEach((d) => {
+        const n = d.data();
+        const li = document.createElement("li");
+        li.className = "post";
+        const when = n.createdAt ? n.createdAt.toDate().toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) : "Just now";
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        const left = document.createElement("span");
+        const strong = document.createElement("strong");
+        strong.textContent = n.author || "Staff";
+        left.append(strong, document.createTextNode("  " + when));
+        meta.append(left);
+        if (n.uid === currentUser.uid || isAdmin) {
+          const del = document.createElement("button");
+          del.className = "link"; del.textContent = "Delete";
+          del.addEventListener("click", async () => {
+            if (!confirm("Delete this note for everyone?")) return;
+            await deleteDoc(doc(db, "teamNotes", d.id));
+            for (const a of (n.attachments || [])) await removeFile(a);
+          });
+          meta.append(del);
+        }
+        li.append(meta);
+        if (n.text) {
+          const text = document.createElement("p");
+          text.className = "text"; text.textContent = n.text;
+          li.append(text);
+        }
+        if (n.attachments && n.attachments.length) {
+          const fl = document.createElement("div");
+          fl.className = "files";
+          n.attachments.forEach((a) => fl.append(fileChip(a)));
+          li.append(fl);
+        }
+        list.append(li);
+        teamIndex.push({ n, el: li });
+      });
+      if (searching) runSearch();
+    }, () => { $("teamEmpty").textContent = "Could not load team notes."; $("teamEmpty").classList.remove("hidden"); });
+  }
+
+  // ---------- search: quick find across notes, files, team posts and chat ----------
+  let searching = false;
+  function setSearching(on) {
+    searching = on;
+    $("tabs").classList.toggle("hidden", on);
+    $("results").classList.toggle("hidden", !on);
+    Object.entries(panes).forEach(([k, id]) => $(id).classList.toggle("hidden", on || k !== currentTab));
+  }
+  const termsOf = (q) => q.toLowerCase().split(/\s+/).filter(Boolean);
+  const hasAll = (hay, ts) => { const h = hay.toLowerCase(); return ts.every((t) => h.includes(t)); };
+  function snip(text, ts) {
+    const p = document.createElement("p");
+    p.className = "snip";
+    const low = text.toLowerCase();
+    let at = -1, len = 0;
+    for (const t of ts) { const i = low.indexOf(t); if (i >= 0) { at = i; len = t.length; break; } }
+    if (at < 0) { p.textContent = text.slice(0, 90); return p; }
+    const s = Math.max(0, at - 30), e = Math.min(text.length, at + len + 70);
+    p.append(document.createTextNode((s > 0 ? "…" : "") + text.slice(s, at)));
+    const m = document.createElement("mark");
+    m.textContent = text.slice(at, at + len);
+    p.append(m, document.createTextNode(text.slice(at + len, e) + (e < text.length ? "…" : "")));
+    return p;
+  }
+  function goTo(tab, el) {
+    $("q").value = "";
+    setSearching(false);
+    selectTab(tab);
+    if (el) {
+      el.scrollIntoView({ block: "center", behavior: "smooth" });
+      el.classList.add("flash");
+      setTimeout(() => el.classList.remove("flash"), 2200);
+    }
+  }
+  function resultItem(kind, title, text, ts, atts, target) {
+    const box = document.createElement("div");
+    box.className = "res"; box.tabIndex = 0; box.setAttribute("role", "button");
+    const head = document.createElement("div");
+    head.className = "rhead";
+    const b = document.createElement("span");
+    b.className = "badge " + kind;
+    b.textContent = { mine: "My note", team: "Team", chat: "Chat" }[kind];
+    const t = document.createElement("strong");
+    t.textContent = title || "Untitled";
+    head.append(b, t);
+    box.append(head);
+    if (text) box.append(snip(text, ts));
+    const files = (atts || []).filter((a) => ts.some((x) => a.name.toLowerCase().includes(x)));
+    if (files.length) {
+      const fl = document.createElement("div");
+      fl.className = "files";
+      files.forEach((a) => fl.append(fileChip(a)));
+      box.append(fl);
+    }
+    const go = () => goTo(kind, target);
+    box.addEventListener("click", (e) => { if (!e.target.closest(".chip")) go(); });
+    box.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+    return box;
+  }
+  function runSearch() {
+    const raw = $("q").value.trim();
+    if (!raw) { setSearching(false); return; }
+    setSearching(true);
+    const ts = termsOf(raw), out = $("results");
+    out.innerHTML = "";
+    let count = 0;
+    const add = (node) => { if (count < 40) { out.append(node); } count++; };
+    const names = (atts) => (atts || []).map((a) => a.name).join(" ");
+    noteRefs.forEach((r) => {
+      const title = r.title.value, text = r.body.value;
+      if (hasAll(`${title} ${text} ${r.lid.value} ${names(r.atts)}`, ts)) add(resultItem("mine", title, text, ts, r.atts, r.card));
+    });
+    teamIndex.forEach(({ n, el }) => {
+      if (hasAll(`${n.text || ""} ${n.author || ""} ${names(n.attachments)}`, ts)) add(resultItem("team", n.author, n.text, ts, n.attachments, el));
+    });
+    chatIndex.forEach(({ m, el }) => {
+      if (hasAll(`${m.text || ""} ${m.author || ""}`, ts)) add(resultItem("chat", m.author, m.text, ts, null, el));
+    });
+    if (!count) {
+      const p = document.createElement("p");
+      p.className = "muted nores";
+      p.textContent = `Nothing found for “${raw}”. Try a shorter word.`;
+      out.append(p);
+    }
+  }
+  $("q").addEventListener("input", runSearch);
+
+  // ---------- chat: one group chat for the admin and the staff the admin added ----------
+  let chatFirst = true;
+  const scrollChat = () => { const l = $("chatList"); l.scrollTop = l.scrollHeight; };
+  function listenChat() {
+    chatFirst = true;
+    const q = query(collection(db, "chat"), orderBy("createdAt", "desc"), limit(150));
+    unsubChat = onSnapshot(q, (snap) => {
+      const list = $("chatList");
+      const stick = list.scrollHeight - list.scrollTop - list.clientHeight < 80;
+      list.innerHTML = "";
+      chatIndex = [];
+      $("chatEmpty").classList.toggle("hidden", !snap.empty);
+      const docs = [];
+      snap.forEach((d) => docs.push(d));
+      docs.reverse().forEach((d) => {
+        const m = d.data();
+        const mine = m.uid === currentUser.uid;
+        const row = document.createElement("div");
+        row.className = "cmsg" + (mine ? " me" : "");
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+        if (!mine) {
+          const who = document.createElement("div");
+          who.className = "who"; who.textContent = m.author || "Staff";
+          bubble.append(who);
+        }
+        const text = document.createElement("div");
+        text.className = "mtext"; text.textContent = m.text;
+        const meta = document.createElement("div");
+        meta.className = "mmeta";
+        const when = document.createElement("span");
+        if (m.createdAt) {
+          const dt = m.createdAt.toDate();
+          when.textContent = dt.toDateString() === new Date().toDateString()
+            ? dt.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
+            : dt.toLocaleString([], { dateStyle: "short", timeStyle: "short" });
+        } else when.textContent = "Sending…";
+        meta.append(when);
+        if (mine || isAdmin) {
+          const del = document.createElement("button");
+          del.className = "link"; del.type = "button"; del.textContent = "Delete";
+          del.addEventListener("click", async () => { if (confirm("Delete this message for everyone?")) await deleteDoc(doc(db, "chat", d.id)); });
+          meta.append(del);
+        }
+        bubble.append(text, meta);
+        row.append(bubble);
+        list.append(row);
+        chatIndex.push({ m, el: bubble });
+      });
+      if (stick || chatFirst) { scrollChat(); chatFirst = false; }
+      if (searching) runSearch();
+    }, () => { $("chatEmpty").textContent = "Could not load the chat."; $("chatEmpty").classList.remove("hidden"); });
+  }
+  $("chatForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const text = $("chatText").value.trim();
+    if (!text || !currentUser) return;
+    $("chatSend").disabled = true;
+    try {
+      await addDoc(collection(db, "chat"), { text, uid: currentUser.uid, author: staffName, createdAt: serverTimestamp() });
+      $("chatText").value = "";
+    } catch (err) { alert("Could not send. Check your connection."); }
+    finally { $("chatSend").disabled = false; $("chatText").focus(); }
+  });
+  $("chatText").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("chatForm").requestSubmit(); }
+  });
+
+  // ---------- library: turn Excel sheets into clean data (pure functions, no screen code) ----------
+  const SECRET_RE = /pass(word)?\s*[:=\-]|passwd|\bpwd\b/i;
+  const SECRET_HEAD = /pass(word)?\b|passwd|\bpwd\b|\bpin\b/i;
+  const clean = (v) => String(v === null || v === undefined ? "" : v).replace(/[\u00a0\r\n\t]+/g, " ").replace(/\s{2,}/g, " ").trim();
+  const tidy = (s) => (/^-?\d+\.0+$/.test(s) ? s.replace(/\.0+$/, "") : s);
+
+  function parseAirlines(aoa) {
+    const cell = (r, c) => tidy(clean((aoa[r] || [])[c]));
+    const isMarker = (s) => /^\d+\s*\)\.?$/.test(s);
+    const labelOnly = (s) => /^(change|no show)$/i.test(s);
+    const hasData = (rows) => rows.some((r) => { for (let c = 2; c < 9; c++) { const v = cell(r, c); if (v && !labelOnly(v)) return true; } return false; });
+    let first = -1;
+    for (let r = 1; r < aoa.length; r++) { if ((aoa[r] || []).some((v) => clean(v))) { first = r; break; } }
+    if (first < 0) return { pub: { cards: [] }, priv: {}, secrets: 0 };
+    const blocks = [];
+    let cur = { rows: [first], label: "" };
+    for (let r = first + 1; r < aoa.length; r++) {
+      const a = cell(r, 0);
+      if (isMarker(a)) {
+        if (hasData(cur.rows)) { blocks.push(cur); cur = { rows: [r], label: a.replace(/\D/g, "") }; }
+        else { cur.rows.push(r); cur.label = a.replace(/\D/g, ""); }
+      } else cur.rows.push(r);
+    }
+    blocks.push(cur);
+    const cards = [], priv = {};
+    let secrets = 0;
+    blocks.forEach((blk) => {
+      const card = { n: blk.label, title: "", code: "", noShow: [], penalty: [], change: "", noShowCode: "", contacts: [], emails: [], remarks: [], notes: [] };
+      const lock = [];
+      const put = (field, text) => {
+        if (!text || text.length < 2) return;
+        if (SECRET_RE.test(text)) { lock.push({ f: field, t: text }); secrets++; return; }
+        const list = card[field];
+        if (!list.includes(text)) list.push(text);
+      };
+      blk.rows.forEach((r) => {
+        const a = cell(r, 0), b = cell(r, 1);
+        if (a && !isMarker(a) && !/^\d+$/.test(a)) put("notes", a);
+        if (b) { if (/^\d+$/.test(b)) { if (!card.code) card.code = b; } else if (!card.title) card.title = b; else if (b !== card.title) put("notes", b); }
+        put("noShow", cell(r, 2));
+        put("penalty", cell(r, 3));
+        const e = cell(r, 4), f = cell(r, 5);
+        if (e && !/^(change|no show)$/i.test(e)) { if (!card.change) card.change = e; else put("notes", e); }
+        if (f && !/^(change|no show)$/i.test(f)) { if (!card.noShowCode) card.noShowCode = f; else put("notes", f); }
+        put("contacts", cell(r, 6));
+        put("emails", cell(r, 7));
+        put("remarks", cell(r, 8));
+        for (let c = 9; c < 16; c++) put("notes", cell(r, c));
+      });
+      const body = card.noShow.length + card.penalty.length + card.contacts.length + card.emails.length + card.remarks.length + card.notes.length + (card.change ? 1 : 0) + (card.noShowCode ? 1 : 0) + lock.length;
+      if (!card.title && !body) return;
+      if (!card.title) card.title = card.code ? "Airline " + card.code : "Airline " + (card.n || cards.length + 1);
+      if (lock.length) priv[cards.length] = lock;
+      cards.push(card);
+    });
+    return { pub: { cards }, priv, secrets };
+  }
+
+  function parseTable(aoa) {
+    const rows = aoa.map((r) => (r || []).map((v) => tidy(clean(v))));
+    const width = rows.reduce((m, r) => Math.max(m, r.length), 0);
+    let hi = -1, best = 0;
+    for (let r = 0; r < Math.min(rows.length, 25); r++) best = Math.max(best, rows[r].filter(Boolean).length);
+    for (let r = 0; r < Math.min(rows.length, 25); r++) {
+      if (rows[r].filter(Boolean).length >= Math.max(4, best - 1)) { hi = r; break; }
+    }
+    const nonEmpty = rows.filter((r) => r.some(Boolean));
+    const follow = hi < 0 ? [] : rows.slice(hi + 1).filter((r) => r.some(Boolean)).slice(0, 3);
+    const tableLike = hi >= 0 && best >= 4 && follow.length >= 2 && follow.every((r) => r.filter(Boolean).length >= 2);
+    if (!tableLike) {
+      const priv = {}; let secrets = 0;
+      const lines = [];
+      nonEmpty.forEach((r) => {
+        const t = r.filter(Boolean).join("  ·  ");
+        if (SECRET_RE.test(t)) { priv[lines.length] = t; secrets++; lines.push("(hidden)"); } else lines.push(t);
+      });
+      return { kind: "lines", pub: { lines }, priv, secrets };
+    }
+    const head = rows[hi];
+    const body = rows.slice(hi + 1).filter((r) => r.some(Boolean) && r.join("|") !== head.join("|"));
+    const keep = [];
+    for (let c = 0; c < width; c++) { if (body.some((r) => r[c])) keep.push(c); }
+    const headers = keep.map((c) => head[c] || "Note");
+    const data = body.slice(0, 3000).map((r) => keep.map((c) => r[c] || ""));
+    const priv = { cols: {} }; let secrets = 0;
+    headers.forEach((h, j) => {
+      if (SECRET_HEAD.test(h)) {
+        const vals = data.map((r) => r[j]);
+        if (vals.some(Boolean)) { priv.cols[j] = vals; secrets += vals.filter(Boolean).length; data.forEach((r) => { if (r[j]) r[j] = "(hidden)"; }); }
+      }
+    });
+    data.forEach((r, i) => r.forEach((v, j) => {
+      if (SECRET_RE.test(v) && v !== "(hidden)") { (priv.cols[j] = priv.cols[j] || data.map(() => ""))[i] = v; r[j] = "(hidden)"; secrets++; }
+    }));
+    return { kind: "table", pub: { headers, rows: data }, priv: secrets ? priv : {}, secrets };
+  }
+
+  function parseSheet(name, aoa) {
+    const isAirlines = /^airline details$/i.test(name.trim());
+    const res = isAirlines ? Object.assign({ kind: "airlines" }, parseAirlines(aoa)) : parseTable(aoa);
+    const count = res.kind === "airlines" ? res.pub.cards.length : res.kind === "table" ? res.pub.rows.length : res.pub.lines.length;
+    let sawWord = false, sawNumber = false;
+    aoa.slice(0, 5000).forEach((r) => (r || []).forEach((v) => {
+      const t = clean(v);
+      if (!t) return;
+      if (/passpo?rt/i.test(t)) sawWord = true;
+      if (/^[A-Z]{1,2}\d{6,9}$/.test(t)) sawNumber = true;
+    }));
+    return {
+      name, kind: res.kind, count, secrets: res.secrets,
+      pubJson: JSON.stringify(res.pub), privJson: res.secrets ? JSON.stringify(res.priv) : "",
+      warn: sawWord && sawNumber ? "This sheet seems to contain passenger passport details." : ""
+    };
+  }
+  // ---------- library: show the data on screen ----------
+  const LINK_RE = /(https?:\/\/[^\s,;]+|www\.[^\s,;]+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/gi;
+  function linkify(text) {
+    const frag = document.createDocumentFragment();
+    let last = 0, m;
+    LINK_RE.lastIndex = 0;
+    while ((m = LINK_RE.exec(text))) {
+      const t = m[0].replace(/[).:]+$/, "");
+      if (m.index > last) frag.append(document.createTextNode(text.slice(last, m.index)));
+      const a = document.createElement("a");
+      a.textContent = t;
+      if (t.includes("@")) a.href = "mailto:" + t;
+      else { a.href = /^https?:/i.test(t) ? t : "https://" + t; a.target = "_blank"; a.rel = "noopener"; }
+      frag.append(a);
+      last = m.index + t.length;
+    }
+    if (last < text.length) frag.append(document.createTextNode(text.slice(last)));
+    return frag;
+  }
+  function lsec(label, items, cls) {
+    if (!items || !items.length) return null;
+    const box = document.createElement("div");
+    box.className = "lsec" + (cls ? " " + cls : "");
+    const h = document.createElement("div");
+    h.className = "lh"; h.textContent = label;
+    box.append(h);
+    items.forEach((t) => { const p = document.createElement("div"); p.className = "ll"; p.append(linkify(t)); box.append(p); });
+    return box;
+  }
+  function actionsRow(tools, i) {
+    const row = document.createElement("div");
+    row.className = "lact";
+    const e = document.createElement("button");
+    e.type = "button"; e.className = "ghost"; e.textContent = "Edit";
+    e.addEventListener("click", () => tools.edit(i));
+    const d = document.createElement("button");
+    d.type = "button"; d.className = "link"; d.textContent = "Delete";
+    d.addEventListener("click", () => tools.del(i));
+    row.append(e, d);
+    return row;
+  }
+  function airlineCard(c, secrets, open, tools, i) {
+    const d = document.createElement("details");
+    d.className = "libcard"; d.open = open;
+    const s = document.createElement("summary");
+    const t = document.createElement("span");
+    t.className = "lt"; t.textContent = c.title;
+    s.append(t);
+    if (c.code && !c.title.includes(c.code)) { const b = document.createElement("span"); b.className = "lbadge"; b.textContent = c.code; s.append(b); }
+    d.append(s);
+    const codes = [];
+    if (c.change) codes.push("Change: " + c.change);
+    if (c.noShowCode) codes.push("No show: " + c.noShowCode);
+    [lsec("No show", c.noShow), lsec("Penalty", c.penalty), lsec("Penalty codes", codes), lsec("Contacts", c.contacts),
+     lsec("Emails and contacts", c.emails), lsec("Remarks", c.remarks), lsec("Other notes", c.notes),
+     lsec("Passwords (not shown to everyone)", (secrets || []).map((x) => x.t), "lsecret")].forEach((x) => { if (x) d.append(x); });
+    if (tools) d.append(actionsRow(tools, i));
+    return d;
+  }
+  function renderSection(host, kind, data, priv, ts, tools) {
+    host.innerHTML = "";
+    const hay = (parts) => parts.join(" ");
+    let shown = 0, total = 0;
+    const list = document.createElement("div");
+    list.className = "liblist";
+    if (kind === "airlines") {
+      total = data.cards.length;
+      data.cards.forEach((c, i) => {
+        const secrets = priv ? priv[i] : null;
+        const text = hay([c.title, c.code, c.change, c.noShowCode, ...c.noShow, ...c.penalty, ...c.contacts, ...c.emails, ...c.remarks, ...c.notes, ...(secrets || []).map((x) => x.t)]);
+        if (ts.length && !hasAll(text, ts)) return;
+        shown++;
+        list.append(airlineCard(c, secrets, ts.length > 0 && total > 0, tools, i));
+      });
+      if (ts.length) { const ds = list.querySelectorAll("details"); if (ds.length > 4) ds.forEach((x) => { x.open = false; }); }
+    } else if (kind === "table") {
+      total = data.rows.length;
+      data.rows.forEach((row, i) => {
+        const cells = row.map((v, j) => (v === "(hidden)" && priv && priv.cols && priv.cols[j] && priv.cols[j][i]) ? priv.cols[j][i] : v);
+        if (ts.length && !hasAll(cells.join(" "), ts)) return;
+        shown++;
+        const card = document.createElement("div");
+        card.className = "libcard rowcard";
+        let titleIdx = cells.findIndex((v, j) => v && !/^\d{1,3}$/.test(v) && v !== "(hidden)");
+        if (titleIdx < 0) titleIdx = 0;
+        const h = document.createElement("div");
+        h.className = "lt"; h.textContent = cells[titleIdx] || "-";
+        card.append(h);
+        cells.forEach((v, j) => {
+          if (j === titleIdx || !v) return;
+          const line = document.createElement("div");
+          line.className = "kv";
+          const k = document.createElement("span"); k.className = "k"; k.textContent = data.headers[j] || "";
+          const val = document.createElement("span"); val.className = "v";
+          if (v === "(hidden)") { val.textContent = "Hidden"; val.classList.add("hid"); } else val.append(linkify(v));
+          line.append(k, val);
+          card.append(line);
+        });
+        if (tools) card.append(actionsRow(tools, i));
+        list.append(card);
+      });
+    } else {
+      total = data.lines.length;
+      data.lines.forEach((t, i) => {
+        const text = (t === "(hidden)" && priv && priv[i]) ? priv[i] : t;
+        if (ts.length && !hasAll(text, ts)) return;
+        shown++;
+        const p = document.createElement("div");
+        p.className = "libline";
+        if (text === "(hidden)") { p.textContent = "Hidden"; p.classList.add("hid"); } else p.append(linkify(text));
+        list.append(p);
+      });
+    }
+    const info = document.createElement("p");
+    info.className = "muted libcount";
+    info.textContent = shown === total ? `${total} ${kind === "airlines" ? "airlines" : "entries"}` : `Showing ${shown} of ${total}`;
+    host.append(info);
+    if (!shown) { const n = document.createElement("p"); n.className = "muted nores"; n.textContent = "Nothing matches. Try a shorter word."; host.append(n); }
+    host.append(list);
+  }
+
+  // ---------- library: shared by the admin, with the admin in control ----------
+  let libIndex = [], libCache = new Map(), libKey = null, libCur = null, libPrep = [], libEdit = false;
+  const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "section";
+  const visibleItems = () => libIndex.filter((it) => isAdmin || it.staff);
+
+  function resetLibrary() {
+    libIndex = []; libCache = new Map(); libKey = null; libCur = null; libPrep = []; libEdit = false;
+    $("libChips").innerHTML = ""; $("libBody").innerHTML = ""; $("libPrep").innerHTML = ""; $("libManage").innerHTML = "";
+    $("libViewWrap").classList.add("hidden"); $("libImport").classList.add("hidden"); $("libEditor").innerHTML = "";
+  }
+  async function openLibrary() {
+    $("libAdmin").classList.toggle("hidden", !isAdmin);
+    $("libMsg").textContent = "";
+    try {
+      const s = await getDoc(doc(db, "libraryIndex", "main"));
+      libIndex = s.exists() ? (s.data().items || []) : [];
+    } catch (e) { $("libMsg").textContent = "Could not load the library. Check your connection."; return; }
+    drawLibList();
+    if (isAdmin) drawLibManage();
+  }
+  function drawLibList() {
+    const box = $("libChips");
+    box.innerHTML = "";
+    const items = visibleItems();
+    $("libEmpty").classList.toggle("hidden", items.length > 0);
+    items.forEach((it) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip2" + (it.key === libKey ? " on" : "");
+      b.textContent = it.title + (isAdmin && !it.staff ? " (admin only)" : "");
+      b.addEventListener("click", () => showSection(it.key));
+      box.append(b);
+    });
+  }
+  async function showSection(key) {
+    const it = libIndex.find((x) => x.key === key);
+    if (!it) return;
+    libKey = key; libCur = null; libEdit = false;
+    $("libEditor").innerHTML = ""; $("libEditBtn").classList.add("hidden"); $("libAddBtn").classList.add("hidden");
+    drawLibList();
+    $("libViewWrap").classList.remove("hidden");
+    $("libTitle").textContent = it.title; $("libQ").value = ""; $("libBody").textContent = "Loading…";
+    try {
+      let c = libCache.get(key);
+      if (!c || c.stamp !== it.updatedAt) {
+        const s = await getDoc(doc(db, "library", key));
+        if (!s.exists()) throw new Error("gone");
+        const d = s.data();
+        let priv = null;
+        if (d.hasSecrets && (isAdmin || (d.staff && d.staffSecrets))) {
+          try { const p = await getDoc(doc(db, "libraryPrivate", key)); if (p.exists()) priv = JSON.parse(p.data().data); } catch (e) {}
+        }
+        c = { stamp: it.updatedAt, kind: d.kind, data: JSON.parse(d.data), priv };
+        libCache.set(key, c);
+      }
+      libCur = c;
+      if (isAdmin && c.kind !== "lines") {
+        $("libEditBtn").classList.remove("hidden"); $("libEditBtn").textContent = "Edit this section";
+        $("libAddBtn").textContent = c.kind === "airlines" ? "Add airline" : "Add row";
+      }
+      drawLibBody();
+    } catch (e) { $("libBody").textContent = "Could not open this section."; }
+  }
+  function drawLibBody() {
+    if (!libCur) return;
+    const tools = (isAdmin && libEdit && libCur.kind !== "lines") ? { edit: openEditor, del: deleteEntry } : null;
+    renderSection($("libBody"), libCur.kind, libCur.data, libCur.priv, termsOf($("libQ").value), tools);
+  }
+  $("libQ").addEventListener("input", drawLibBody);
+
+
+  // ---------- admin: correct details, add and delete entries ----------
+  const splitLines = (s) => s.split("\n").map((x) => x.trim()).filter(Boolean);
+  const entryCount = (c) => (c.kind === "airlines" ? c.data.cards.length : c.data.rows.length);
+  function secretTotal(c) {
+    if (!c.priv) return 0;
+    if (c.kind === "airlines") return Object.values(c.priv).reduce((n, l) => n + l.length, 0);
+    return Object.values(c.priv.cols || {}).reduce((n, col) => n + col.filter(Boolean).length, 0);
+  }
+  async function saveLib(key) {
+    const c = libCur, total = secretTotal(c), count = entryCount(c), stamp = Date.now();
+    await setDoc(doc(db, "library", key), { data: JSON.stringify(c.data), count, hasSecrets: total > 0, updatedAt: serverTimestamp() }, { merge: true });
+    if (total > 0) await setDoc(doc(db, "libraryPrivate", key), { data: JSON.stringify(c.priv), updatedAt: serverTimestamp() });
+    else await deleteDoc(doc(db, "libraryPrivate", key));
+    await saveIndex(libIndex.map((x) => (x.key === key ? Object.assign({}, x, { count, hasSecrets: total > 0, updatedAt: stamp }) : x)));
+    c.stamp = stamp;
+    libCache.set(key, c);
+    drawLibManage();
+  }
+  $("libEditBtn").addEventListener("click", () => {
+    libEdit = !libEdit;
+    $("libEditBtn").textContent = libEdit ? "Done editing" : "Edit this section";
+    $("libAddBtn").classList.toggle("hidden", !libEdit);
+    $("libEditor").innerHTML = "";
+    drawLibBody();
+  });
+  $("libAddBtn").addEventListener("click", () => openEditor(-1));
+  function fieldBox(label, input) {
+    const w = document.createElement("div");
+    const l = document.createElement("label");
+    l.textContent = label;
+    w.append(l, input);
+    return w;
+  }
+  function openEditor(i) {
+    const c = libCur, host = $("libEditor");
+    host.innerHTML = "";
+    const form = document.createElement("form");
+    form.className = "panel-note editor";
+    form.setAttribute("autocomplete", "off");
+    const heading = document.createElement("h2");
+    heading.textContent = i < 0 ? (c.kind === "airlines" ? "Add an airline" : "Add a row") : "Edit details";
+    form.append(heading);
+    const msg = document.createElement("p");
+    msg.className = "msg bad"; msg.setAttribute("role", "alert");
+    const inputs = {};
+    const mk = (tag, val, rows) => { const e = document.createElement(tag); if (rows) e.rows = rows; e.value = val || ""; return e; };
+    if (c.kind === "airlines") {
+      const cur = i >= 0 ? c.data.cards[i] : { title: "", code: "", change: "", noShowCode: "", noShow: [], penalty: [], contacts: [], emails: [], remarks: [], notes: [] };
+      const secretsNow = (c.priv && c.priv[i] ? c.priv[i] : []).map((x) => x.t);
+      [["title", "Airline name"], ["code", "Code (number)"], ["change", "Change code"], ["noShowCode", "No-show code"]].forEach(([k, label]) => {
+        inputs[k] = mk("input", cur[k]); inputs[k].maxLength = 120; form.append(fieldBox(label, inputs[k]));
+      });
+      const hint = document.createElement("p");
+      hint.className = "muted"; hint.textContent = "In the boxes below, write one item on each line.";
+      form.append(hint);
+      [["noShow", "No-show rules"], ["penalty", "Penalty"], ["contacts", "Contacts"], ["emails", "Emails and contacts"], ["remarks", "Remarks"], ["notes", "Other notes"]].forEach(([k, label]) => {
+        inputs[k] = mk("textarea", cur[k].join("\n"), 3); form.append(fieldBox(label, inputs[k]));
+      });
+      inputs.secrets = mk("textarea", secretsNow.join("\n"), 2);
+      form.append(fieldBox("Passwords (only the admin sees these)", inputs.secrets));
+    } else {
+      const cur = i >= 0 ? c.data.rows[i] : c.data.headers.map(() => "");
+      c.data.headers.forEach((h, j) => {
+        const secret = SECRET_HEAD.test(h) || (c.priv && c.priv.cols && c.priv.cols[j]);
+        let v = cur[j];
+        if (v === "(hidden)") v = (c.priv && c.priv.cols && c.priv.cols[j] && c.priv.cols[j][i]) || "";
+        inputs[j] = mk(v.length > 50 ? "textarea" : "input", v, v.length > 50 ? 3 : 0);
+        form.append(fieldBox(h + (secret ? " (only the admin sees this)" : ""), inputs[j]));
+      });
+    }
+    const row = document.createElement("div");
+    row.className = "actions";
+    const save = document.createElement("button");
+    save.type = "submit"; save.className = "primary"; save.textContent = "Save";
+    const cancel = document.createElement("button");
+    cancel.type = "button"; cancel.className = "ghost"; cancel.textContent = "Cancel";
+    cancel.addEventListener("click", () => { host.innerHTML = ""; });
+    row.append(save, cancel);
+    form.append(msg, row);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      msg.textContent = "";
+      const before = JSON.stringify([c.data, c.priv]);
+      try {
+        if (c.kind === "airlines") {
+          const title = inputs.title.value.trim();
+          if (!title) { msg.textContent = "Enter the airline name."; return; }
+          const card = { n: i >= 0 ? c.data.cards[i].n : "", title, code: inputs.code.value.trim(), change: inputs.change.value.trim(), noShowCode: inputs.noShowCode.value.trim(), noShow: [], penalty: [], contacts: [], emails: [], remarks: [], notes: [] };
+          const lock = splitLines(inputs.secrets.value);
+          ["noShow", "penalty", "contacts", "emails", "remarks", "notes"].forEach((k) => {
+            splitLines(inputs[k].value).forEach((t) => { if (SECRET_RE.test(t)) lock.push(t); else card[k].push(t); });
+          });
+          const idx = i >= 0 ? i : c.data.cards.length;
+          if (i >= 0) c.data.cards[i] = card; else c.data.cards.push(card);
+          c.priv = c.priv || {};
+          if (lock.length) c.priv[idx] = lock.map((t) => ({ f: "notes", t })); else delete c.priv[idx];
+        } else {
+          const headers = c.data.headers, rows = c.data.rows;
+          const vals = headers.map((h, j) => inputs[j].value.trim());
+          if (!vals.some(Boolean)) { msg.textContent = "Fill in at least one box."; return; }
+          const idx = i >= 0 ? i : rows.length;
+          c.priv = c.priv || { cols: {} }; c.priv.cols = c.priv.cols || {};
+          if (i < 0) { rows.push(headers.map(() => "")); Object.keys(c.priv.cols).forEach((j) => c.priv.cols[j].push("")); }
+          vals.forEach((v, j) => {
+            const secret = SECRET_HEAD.test(headers[j]) || c.priv.cols[j] || (v && SECRET_RE.test(v));
+            if (secret && (v || c.priv.cols[j])) {
+              c.priv.cols[j] = c.priv.cols[j] || rows.map(() => "");
+              c.priv.cols[j][idx] = v; rows[idx][j] = v ? "(hidden)" : "";
+            } else rows[idx][j] = v;
+          });
+        }
+        $("libEditor").innerHTML = "";
+        await saveLib(libKey);
+        drawLibBody();
+        if (i < 0) { const last = $("libBody").querySelector(".liblist"); if (last && last.lastElementChild) last.lastElementChild.scrollIntoView({ block: "center" }); }
+      } catch (err) {
+        const old = JSON.parse(before); c.data = old[0]; c.priv = old[1];
+        host.append(form); msg.textContent = "Could not save. Check your connection and try again.";
+      }
+    });
+    host.append(form);
+    form.scrollIntoView({ block: "start", behavior: "smooth" });
+    (inputs.title || inputs[0]).focus();
+  }
+  async function deleteEntry(i) {
+    const c = libCur;
+    const name = c.kind === "airlines" ? c.data.cards[i].title : "this row";
+    if (!confirm(`Delete ${name}?`)) return;
+    const before = JSON.stringify([c.data, c.priv]);
+    try {
+      if (c.kind === "airlines") {
+        c.data.cards.splice(i, 1);
+        if (c.priv) {
+          const np = {};
+          Object.keys(c.priv).forEach((k) => { const n = +k; if (n < i) np[n] = c.priv[k]; else if (n > i) np[n - 1] = c.priv[k]; });
+          c.priv = np;
+        }
+      } else {
+        c.data.rows.splice(i, 1);
+        if (c.priv && c.priv.cols) Object.keys(c.priv.cols).forEach((j) => c.priv.cols[j].splice(i, 1));
+      }
+      await saveLib(libKey);
+      drawLibBody();
+    } catch (err) {
+      const old = JSON.parse(before); c.data = old[0]; c.priv = old[1];
+      alert("Could not delete. Check your connection and try again.");
+      drawLibBody();
+    }
+  }
+
+  // admin: read an Excel file in the browser, then save the sections you choose
+  function ensureSheetJS() {
+    if (window.XLSX) return Promise.resolve();
+    return new Promise((res, rej) => {
+      const s = document.createElement("script");
+      s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+      s.onload = res; s.onerror = () => rej(new Error("load"));
+      document.head.append(s);
+    });
+  }
+  function titleFor(file, sheet) {
+    const nice = sheet.replace(/\s+/g, " ").trim().toLowerCase().replace(/(^|\s)\S/g, (x) => x.toUpperCase());
+    if (/^airline details$/i.test(sheet.trim())) return "Airline contacts and rules";
+    if (/name.?format/i.test(file)) return "Name format - " + nice;
+    return nice;
+  }
+  $("libPick").addEventListener("click", () => $("libFile").click());
+  $("libFile").addEventListener("change", async () => {
+    const f = $("libFile").files[0];
+    if (!f) return;
+    const m = $("libImpMsg");
+    m.className = "msg"; m.textContent = "Reading the file…";
+    try {
+      await ensureSheetJS();
+      const wb = window.XLSX.read(await f.arrayBuffer(), { type: "array" });
+      libPrep = [];
+      wb.SheetNames.forEach((name) => {
+        const aoa = window.XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, raw: false, defval: "", blankrows: true });
+        const r = parseSheet(name, aoa);
+        if (!r.count) return;
+        const sensitive = /portal|access|register|credential|password/i.test(name);
+        libPrep.push(Object.assign(r, { include: !r.warn, title: titleFor(f.name, name), staff: !r.warn && !sensitive, staffSecrets: false }));
+      });
+      m.textContent = libPrep.length ? "" : "No data found in this file.";
+      drawPrep();
+    } catch (e) { m.className = "msg bad"; m.textContent = "Could not read this file. Use an .xlsx file and check your connection."; }
+    $("libFile").value = "";
+  });
+  function checkRow(label, checked, onChange, disabled) {
+    const l = document.createElement("label");
+    l.className = "chk";
+    const i = document.createElement("input");
+    i.type = "checkbox"; i.checked = checked; i.disabled = !!disabled;
+    i.addEventListener("change", () => onChange(i.checked));
+    l.append(i, document.createTextNode(" " + label));
+    return l;
+  }
+  function drawPrep() {
+    const box = $("libPrep");
+    box.innerHTML = "";
+    libPrep.forEach((p) => {
+      const card = document.createElement("div");
+      card.className = "prep";
+      const info = document.createElement("p");
+      info.className = "muted";
+      info.textContent = `Sheet "${p.name}": ${p.count} ${p.kind === "airlines" ? "airlines" : "rows"}` + (p.secrets ? `, ${p.secrets} password entries kept private` : "");
+      const title = document.createElement("input");
+      title.value = p.title; title.maxLength = 60; title.setAttribute("aria-label", "Section title");
+      title.addEventListener("input", () => { p.title = title.value; });
+      card.append(info, title);
+      if (p.warn) { const w = document.createElement("p"); w.className = "msg bad"; w.textContent = p.warn + " It is not selected. Only import it if you really need it, and keep it admin only."; card.append(w); }
+      const sec = checkRow("Staff can see passwords", p.staffSecrets, (v) => { p.staffSecrets = v; }, !p.staff);
+      card.append(checkRow("Import this sheet", p.include, (v) => { p.include = v; }),
+                  checkRow("Visible to staff", p.staff, (v) => { p.staff = v; if (!v) { p.staffSecrets = false; sec.querySelector("input").checked = false; } sec.querySelector("input").disabled = !v; }),
+                  sec);
+      box.append(card);
+    });
+    $("libImport").classList.toggle("hidden", !libPrep.length);
+  }
+  async function saveIndex(items) { await setDoc(doc(db, "libraryIndex", "main"), { items }); libIndex = items; }
+  $("libImport").addEventListener("click", async () => {
+    const pick = libPrep.filter((p) => p.include), m = $("libImpMsg");
+    if (!pick.length) { m.className = "msg bad"; m.textContent = "Tick at least one sheet to import."; return; }
+    if (pick.some((p) => p.pubJson.length > 900000)) { m.className = "msg bad"; m.textContent = "A sheet is too large to store. Split it into smaller sheets."; return; }
+    $("libImport").disabled = true; m.className = "msg"; m.textContent = "Saving…";
+    try {
+      const items = libIndex.slice();
+      for (const p of pick) {
+        const title = p.title.trim() || p.name, key = slug(title);
+        const staff = !!p.staff, staffSecrets = staff && !!p.staffSecrets;
+        await setDoc(doc(db, "library", key), { title, kind: p.kind, staff, staffSecrets, hasSecrets: p.secrets > 0, count: p.count, data: p.pubJson, updatedAt: serverTimestamp() });
+        if (p.secrets > 0) await setDoc(doc(db, "libraryPrivate", key), { data: p.privJson, updatedAt: serverTimestamp() });
+        else await deleteDoc(doc(db, "libraryPrivate", key));
+        const entry = { key, title, kind: p.kind, staff, staffSecrets, hasSecrets: p.secrets > 0, count: p.count, updatedAt: Date.now() };
+        const i = items.findIndex((x) => x.key === key);
+        if (i >= 0) items[i] = entry; else items.push(entry);
+        libCache.delete(key);
+      }
+      await saveIndex(items);
+      libPrep = []; drawPrep(); drawLibList(); drawLibManage();
+      m.textContent = `Imported ${pick.length} section${pick.length > 1 ? "s" : ""}.`;
+    } catch (e) { m.className = "msg bad"; m.textContent = "Could not save. Check your connection and try again."; }
+    finally { $("libImport").disabled = false; }
+  });
+  async function patchItem(key, patch) {
+    const items = libIndex.map((x) => (x.key === key ? Object.assign({}, x, patch, { updatedAt: Date.now() }) : x));
+    await setDoc(doc(db, "library", key), patch, { merge: true });
+    await saveIndex(items);
+    libCache.delete(key);
+  }
+  function drawLibManage() {
+    const box = $("libManage");
+    box.innerHTML = "";
+    if (!libIndex.length) { const p = document.createElement("p"); p.className = "muted"; p.textContent = "No sections yet. Choose an Excel file above."; box.append(p); return; }
+    libIndex.forEach((it) => {
+      const row = document.createElement("div");
+      row.className = "prep";
+      const t = document.createElement("strong");
+      t.textContent = it.title;
+      const n = document.createElement("span");
+      n.className = "muted"; n.textContent = `  ${it.count} ${it.kind === "airlines" ? "airlines" : "entries"}`;
+      const head = document.createElement("div"); head.append(t, n);
+      const sec = checkRow("Staff can see passwords", !!it.staffSecrets, async (v) => { try { await patchItem(it.key, { staffSecrets: v }); } catch (e) { alert("Could not save."); } drawLibManage(); }, !it.staff || !it.hasSecrets);
+      const vis = checkRow("Visible to staff", !!it.staff, async (v) => { try { await patchItem(it.key, v ? { staff: true } : { staff: false, staffSecrets: false }); } catch (e) { alert("Could not save."); } drawLibManage(); drawLibList(); });
+      const del = document.createElement("button");
+      del.type = "button"; del.className = "link"; del.textContent = "Delete section";
+      del.addEventListener("click", async () => {
+        if (!confirm(`Delete "${it.title}" for everyone?`)) return;
+        try {
+          await deleteDoc(doc(db, "library", it.key));
+          await deleteDoc(doc(db, "libraryPrivate", it.key));
+          await saveIndex(libIndex.filter((x) => x.key !== it.key));
+          libCache.delete(it.key);
+          if (libKey === it.key) { libKey = null; libCur = null; $("libViewWrap").classList.add("hidden"); }
+          drawLibManage(); drawLibList();
+        } catch (e) { alert("Could not delete."); }
+      });
+      row.append(head, vis, sec, del);
+      box.append(row);
+    });
+  }
+
+  // ---------- admin: create and remove staff ----------
+  const setMsg = (t, bad) => { const m = $("staffMsg"); m.textContent = t; m.className = "msg" + (bad ? " bad" : ""); };
+
+  $("staffForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = $("sName").value.trim();
+    const id = $("sId").value.trim().toLowerCase();
+    const pw = $("sPw").value;
+    if (!name) return setMsg("Enter the staff member's name.", true);
+    if (!/^[a-z0-9._-]{2,20}$/.test(id)) return setMsg("Staff ID: 2 to 20 letters, numbers, dot, dash or underscore, no spaces.", true);
+    if (pw.length < 6) return setMsg("The password needs at least 6 characters.", true);
+    $("staffBtn").disabled = true; setMsg("Creating…");
+    let temp;
+    try {
+      // a second app instance, so creating this login does not sign the admin out
+      temp = initializeApp(firebaseConfig, "creator-" + Date.now());
+      const tAuth = getAuth(temp);
+      const cred = await createUserWithEmailAndPassword(tAuth, `${id}@${EMAIL_DOMAIN}`, pw);
+      await setDoc(doc(db, "staff", cred.user.uid), { staffId: id, name, createdAt: serverTimestamp(), createdBy: currentUser.uid });
+      await signOut(tAuth);
+      setMsg(`Created. Staff ID: ${id}. Share the password with ${name}.`);
+      $("sName").value = ""; $("sId").value = ""; $("sPw").value = "";
+    } catch (err) {
+      const c = err && err.code;
+      setMsg(c === "auth/email-already-in-use" ? "That staff ID is already used. Pick another."
+           : c === "auth/weak-password" ? "That password is too weak. Use a longer one."
+           : "Could not create the login. Check your connection and try again.", true);
+    } finally {
+      $("staffBtn").disabled = false;
+      if (temp) { try { await deleteApp(temp); } catch (x) {} }
+    }
+  });
+
+  function listenStaff() {
+    unsubStaff = onSnapshot(query(collection(db, "staff"), orderBy("createdAt", "desc")), (snap) => {
+      const list = $("staffList");
+      list.innerHTML = "";
+      $("staffEmpty").classList.toggle("hidden", !snap.empty);
+      snap.forEach((d) => {
+        const s = d.data();
+        const li = document.createElement("li");
+        li.className = "post staffrow";
+        const info = document.createElement("div");
+        const nm = document.createElement("strong"); nm.textContent = s.name || s.staffId;
+        const idl = document.createElement("div"); idl.className = "muted"; idl.textContent = "Staff ID: " + s.staffId;
+        info.append(nm, idl);
+        const del = document.createElement("button");
+        del.className = "link"; del.textContent = "Remove access";
+        del.addEventListener("click", async () => {
+          if (confirm(`Remove ${s.name || s.staffId}? They will no longer be able to open notes.`)) await deleteDoc(doc(db, "staff", d.id));
+        });
+        li.append(info, del);
+        list.append(li);
+      });
+    }, () => { $("staffEmpty").textContent = "Could not load the staff list."; $("staffEmpty").classList.remove("hidden"); });
+  }
+</script>
+<script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(function () {}); }</script>
+<script>
+  (function () {
+    var b = document.getElementById("pwToggle"), p = document.getElementById("password");
+    if (!b || !p) return;
+    b.addEventListener("click", function () {
+      var show = p.type === "password";
+      p.type = show ? "text" : "password";
+      b.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      b.querySelector(".i-on").style.display = show ? "none" : "";
+      b.querySelector(".i-off").style.display = show ? "" : "none";
+      p.focus();
+    });
+  })();
+</script>
+</body>
+</html>
